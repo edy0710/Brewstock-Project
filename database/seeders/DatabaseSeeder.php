@@ -15,11 +15,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Eduardo Rodríguez',
-            'email' => 'eduardo.rdzar@hotmail.com',
-        ]);
+        // Seed roles first
+        $this->call(RoleSeeder::class);
+        
+        // Then seed users
+        $this->call(UserSeeder::class);
     }
 }

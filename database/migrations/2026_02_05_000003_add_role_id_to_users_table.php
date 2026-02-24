@@ -11,14 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        
-    Schema::table('users', function (Blueprint $table) {
-        $table->foreignId('role_id')
-            ->after('id')
-            ->constrained()
-            ->restrictOnDelete();
-    });
-
+        // El role_id ahora está en la migración principal de users
+        // Esta migración se puede eliminar en versiones futuras
     }
 
     /**
